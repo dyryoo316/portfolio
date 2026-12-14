@@ -102,6 +102,21 @@
     .folder { position: relative; left: 32px; top: 0; margin: 2rem 0 calc(var(--s, 1) * 400px); }
     .col-left { min-height: 0; }
   }
+
+  /* 장표 보기 창: 카드를 누르면 그 자리에서 한 장씩 크게 */
+  .viewer { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: rgba(17,17,17,.72); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+  .viewer.on { opacity: 1; visibility: visible; }
+  .viewer-box { position: relative; width: min(92vw, calc((100vh - 140px) * 16 / 9)); transform: scale(.96); transition: transform .25s; }
+  .viewer.on .viewer-box { transform: none; }
+  .viewer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+  .viewer-bar { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; color: #fff; font-size: .9rem; font-weight: 600; }
+  .viewer-bar .count { font-variant-numeric: tabular-nums; }
+  .viewer button { border: 0; border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; padding: .5rem 1.1rem; cursor: pointer; }
+  .viewer button:hover { background: var(--lime-strong); }
+  .viewer button:disabled { opacity: .35; cursor: default; background: #fff; }
+  .viewer .close { position: absolute; right: 0; top: -48px; }
+  .viewer .nav { display: flex; gap: 8px; }
+  @media (prefers-reduced-motion: reduce) { .viewer, .viewer-box { transition: none; } }
 </style>
 </head>
 <body>
@@ -164,6 +179,16 @@
 
 </main>
 <footer>© 류다연 · <a href="https://dyryoo316.github.io/my-blog/">학습 블로그 DYRYOO</a></footer>
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="장표 보기">
+  <div class="viewer-box">
+    <button class="close" type="button" id="v-close" aria-label="닫기">닫기 ✕</button>
+    <iframe id="v-frame" title="장표" tabindex="-1"></iframe>
+    <div class="viewer-bar">
+      <span class="count" id="v-count">01 / 09</span>
+      <div class="nav"><button type="button" id="v-prev" aria-label="이전 장표">← 이전</button><button type="button" id="v-next" aria-label="다음 장표">다음 →</button></div>
+    </div>
+  </div>
+</div>
 <script>
 (function () {
   var panel = document.getElementById("panel"), btn = document.getElementById("folder-btn"),
@@ -177,25 +202,56 @@
   function setOpen(open) {
     panel.classList.toggle("open", open);
     btn.setAttribute("aria-expanded", open);
-    cap.innerHTML = open ? "<b>카드를 누르면</b> 그 장표로 이동" : "<b>폴더를 눌러</b> 장표 펼치기";
+    cap.innerHTML = open ? "<b>카드를 누르면</b> 크게 보기" : "<b>폴더를 눌러</b> 장표 펼치기";
     cards.forEach(function (c) { c.tabIndex = open ? 0 : -1; });
   }
   btn.addEventListener("click", function () { setOpen(!panel.classList.contains("open")); });
   addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
 
-  // 카드·목차 클릭: 장표 영역으로 내려가서 그 장표 위치로 스크롤
-  var frame = document.querySelector(".pf-slides iframe");
-  function show(i) {
-    var f = frame.contentDocument && frame.contentDocument.querySelectorAll(".frame")[i];
-    if (!f) return frame.addEventListener("load", function () { show(i); }, { once: true });
-    frame.contentWindow.scrollTo({ top: f.offsetTop - 16, behavior: "smooth" });
+  // 카드 클릭: 그 자리에서 장표 보기 창을 열고 한 장씩 넘김 (페이지는 움직이지 않음)
+  var viewer = document.getElementById("viewer"), vf = document.getElementById("v-frame"),
+      count = document.getElementById("v-count"), prev = document.getElementById("v-prev"),
+      next = document.getElementById("v-next"), closeBtn = document.getElementById("v-close"),
+      cur = 0, total = 9, opener = null;
+  function frames() { return vf.contentDocument ? vf.contentDocument.querySelectorAll(".frame") : []; }
+  function go(i) {
+    cur = Math.max(0, Math.min(total - 1, i));
+    var f = frames()[cur];
+    if (f) vf.contentWindow.scrollTo(0, f.offsetTop); // 창 안에서 한 장 높이만큼 바로 이동
+    count.textContent = String(cur + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
+    prev.disabled = cur === 0; next.disabled = cur === total - 1;
   }
-  document.querySelectorAll("a[data-i]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      document.getElementById("slides").scrollIntoView({ behavior: "smooth" });
-      show(+a.dataset.i);
-    });
+  vf.addEventListener("load", function () {
+    // 장표 파일을 창 크기에 딱 맞게: 여백·배경 없애고 장표끼리 붙여서 한 장씩만 보이게
+    var st = vf.contentDocument.createElement("style");
+    st.textContent = "html,body{overflow:hidden!important}body{padding:0!important;background:#fff!important}.frame{width:100%!important;margin:0!important;border-radius:0!important}";
+    vf.contentDocument.head.appendChild(st);
+    total = frames().length || 9;
+    setTimeout(function () { go(cur); }, 50);
+  });
+  function openViewer(i, from) {
+    opener = from; cur = i;
+    if (!vf.getAttribute("src")) vf.src = "slides.html"; else go(i);
+    viewer.classList.add("on"); document.body.style.overflow = "hidden";
+    closeBtn.focus();
+  }
+  function closeViewer() {
+    viewer.classList.remove("on"); document.body.style.overflow = "";
+    if (opener) opener.focus();
+  }
+  addEventListener("resize", function () { if (viewer.classList.contains("on")) go(cur); });
+  prev.addEventListener("click", function () { go(cur - 1); });
+  next.addEventListener("click", function () { go(cur + 1); });
+  closeBtn.addEventListener("click", closeViewer);
+  viewer.addEventListener("click", function (e) { if (e.target === viewer) closeViewer(); });
+  addEventListener("keydown", function (e) {
+    if (!viewer.classList.contains("on")) return;
+    if (e.key === "Escape") { e.stopImmediatePropagation(); closeViewer(); }
+    else if (e.key === "ArrowLeft") go(cur - 1);
+    else if (e.key === "ArrowRight") go(cur + 1);
+  }, true);
+  cards.forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); openViewer(+a.dataset.i, a); });
   });
 })();
 </script>
