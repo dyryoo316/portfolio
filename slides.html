@@ -91,6 +91,9 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 .ct td{padding:3px 6px;font-size:12.5px;line-height:1.4}
 .ct td:first-child{white-space:nowrap;font-weight:700;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px}
 .ct td.n{color:var(--blue);font-weight:700;white-space:nowrap}
+.shot{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff;margin:0}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left}
+.cap{font-size:12px;color:var(--sub);margin-top:2px}
 /* 자기소개 */
 .intro h1{font-size:30px;margin-top:22px}
 .big{font-size:44px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:0}
@@ -160,11 +163,11 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 </div></figure>
 </div>
 <div class="col rule" style="gap:10px">
+<div><h2>내가 만든 화면 · 수업 목록 (lesson)</h2><figure class="shot" style="height:170px"><img src="img/vibe-lesson.jpg" alt="바이브로그 수업 목록 화면. 진행률, 수업 목록, 포트폴리오 남은 완료 조건이 보인다"></figure></div>
 <div><h2>내 역할</h2>
 <ul><li><b>PM</b> 일정·마일스톤, 회의 결정 정리, 담당 분배, 기획 문서</li><li><b>개발</b> lesson(수강·수업)과 백오피스, 백엔드와 화면 모두</li></ul></div>
 <div><h2>구현에서 지킨 것</h2>
 <ul><li>진도는 '완료 시각'만 저장 → 운영자가 수업을 바꿔도 진도가 어긋나지 않음</li><li>memberId는 세션에서만 받고 입력은 @Valid로 검증</li><li>AOP로 채점·제출의 실행 시간과 예외를 기록, 결과는 건드리지 않음</li><li>화면: 로딩·실패 상태 공통 조각, 늦게 온 응답 버리기</li></ul></div>
-<div><h2>팀 진행 방식</h2><p>4단계 스프린트(기획 → 설계 → 개발 1 → 개발 2)로 나누고, 논의판에서 고른 결정을 정책 정의서로 옮겼습니다. QA 스킬과 매뉴얼을 만들어 4명이 같은 순서로 QA했습니다.</p></div>
 <div><h2>기술</h2><p>Java 21 · Spring Boot 3.5 · Spring Data JPA · Spring Security · Thymeleaf · MySQL 8</p></div>
 </div>
 </div>
@@ -196,6 +199,7 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <tr><td>auth → course·lesson</td><td class="n">⑫ ⑩</td><td>로그인 후 도착지 · 탈퇴 시 포트폴리오 삭제</td></tr>
 </table>
 <p class="res good" style="margin-top:6px;font-size:14px">lesson이 대부분의 계약에 걸린 중심 → 계약 파일은 담당자 승인 없이 못 바꾸게</p>
+<div style="margin-top:auto"><figure class="shot"><img src="img/vibe-querytest.jpg" alt="QueryCountTest 3개가 모두 통과한 gradle 테스트 결과 표"></figure><p class="cap">#476 재발 방지 · 쿼리 수 테스트 3개 통과 (실패·오류·건너뜀 0)</p></div>
 </div></figure>
 </div>
 <div class="col rule" style="gap:4px">
@@ -314,23 +318,27 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <div class="body half">
 <div class="col" style="gap:12px">
 <h3>같은 실수를 두 번 하지 않게: 회고 → 팀 규칙</h3>
-<div class="steps">
-<div><em>①</em><strong>지난 프로젝트 회고 정리</strong><p>1차 프로젝트의 높은 등급 문제 대부분이 영역 경계와 책임 문제였습니다. (11/24 정리)</p></div>
-<div><em>②</em><strong>설계 확정 회의에서 결정</strong><p>회고 제안 R1~R9를 결정판에 올려 회의에서 하나씩 정했습니다. (11/25, 진행 류다연)</p></div>
-<div><em>③</em><strong>팀 결정 기록으로 남김</strong><p>예: 쓰기는 테이블 주인만, 누락은 0시에 한 번 저장하고 다시 계산하지 않기</p></div>
-<div><em>④</em><strong>점검 기준으로 다시 쓰임</strong><p>12/6 코드 점검에서 같은 종류 문제 3건을 규칙 기준으로 바로 찾아 시연 전에 고쳤습니다.</p></div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+<div><figure class="shot" style="height:240px"><img src="img/dog-retro.jpg" alt="M2 회고 정리 문서. 높음 9건 중 7건이 코드 구조 문제라고 표시"></figure><p class="cap"><b>①</b> 회고 정리 · 높은 등급 문제 대부분이 영역 경계·책임 (11/24)</p></div>
+<div><figure class="shot" style="height:240px"><img src="img/dog-meeting.jpg" alt="11월 25일 설계 확정 회의 결정판. 회고 제안 R1, R2와 선택지"></figure><p class="cap"><b>②</b> 설계 확정 회의 · R1~R9를 결정판에서 하나씩 (11/25, 진행 류다연)</p></div>
+<div><figure class="shot" style="height:240px"><img src="img/dog-decisions.jpg" alt="팀 결정 기록 표. K12~K18에 회고 번호 R이 붙어 채택 또는 보류로 기록"></figure><p class="cap"><b>③</b> 팀 결정 기록 · 예: 쓰기는 테이블 주인만, 누락은 0시에 한 번 저장</p></div>
 </div>
+<p><b>④ 점검 기준으로 다시 쓰임</b> · 12/6 코드 점검에서 같은 종류 문제 3건을 규칙 기준으로 바로 찾아 시연 전에 고쳤습니다.</p>
 <div class="cards c2" style="margin-top:auto"><div class="card g"><strong>9개 중 8개</strong><span>회고 제안 → 팀 규칙 채택 (1개 보류)</span></div><div class="card"><strong>3건</strong><span>규칙 덕분에 시연 전 찾은 같은 종류 문제</span></div></div>
 </div>
 <div class="col rule" style="gap:10px">
 <h3>"스크롤이 너무 길다" 지적 → offset과 cursor 비교</h3>
 <p>요구사항, 정책, 데이터 규모(보호자 약 300명)를 기준으로 두 방식을 비교했습니다.</p>
+<div style="display:grid;grid-template-columns:92px 92px 1fr;gap:8px;align-items:start">
+<div><figure class="shot" style="height:130px"><img src="img/dog-pag-before.jpg" alt="개선 전 타임라인. 20개씩 길게 이어진 목록"></figure><p class="cap bad">전 · 20개씩</p></div>
+<div><figure class="shot" style="height:130px"><img src="img/dog-pag-after.jpg" alt="개선 후 타임라인. 10개씩 쪽 넘기기"></figure><p class="cap good">후 · 10개씩</p></div>
 <table>
 <tr><th></th><th class="pick">offset (고름)</th><th>cursor</th></tr>
 <tr><td>스크롤</td><td class="pick">쪽에서 멈춤</td><td>아래로 이어짐</td></tr>
 <tr><td>n / 전체</td><td class="pick">보여 줌</td><td>못 보여 줌</td></tr>
 <tr><td>뒤쪽 속도</td><td class="pick">느려짐, 300명 규모엔 무관</td><td>늘 같음</td></tr>
 </table>
+</div>
 <p>데스크 PC 한 화면에서 스크롤 없이 보이는 양을 기준(정책 6장 · NFR-PERF-002)으로 <b class="k">10개씩 쪽 넘기기</b>를 정하고, 같은 방식을 5개 화면에 통일했습니다. (#549)</p>
 <div class="cards" style="margin-top:auto"><div class="card"><strong>20 → 10개</strong><span>타임라인 한 쪽 항목</span></div><div class="card g"><strong>27%↓</strong><span>타임라인 높이</span></div><div class="card"><strong>5개 화면</strong><span>같은 쪽 넘기기로 통일</span></div></div>
 <p class="note">같은 데이터 · 1440×900 창에서 전후 비교</p>
@@ -347,11 +355,11 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <div class="body" style="grid-template-rows:auto 1fr auto;gap:14px">
 <div class="box r"><h2>문제</h2><p>AI 토큰이 부족한 팀원은 개발 작업을 이어 가기 어려웠습니다. 그래서 토큰 없이도 할 수 있는 <b>확인 일</b>을 따로 떼어 나눴습니다.</p></div>
 <div style="display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:0;align-items:stretch">
-<div class="col box"><p class="note">12/3</p><h3>QA</h3><p>QA 체크리스트를 아티팩트로 만들어, 확인하면서 결과를 바로 저장하게 했습니다.</p><div class="card" style="margin-top:auto"><strong>74칸</strong><span>팀원 2명이 기록 → '다름' 수정 2건</span></div></div>
-<i style="font-style:normal;color:var(--sub);align-self:center;text-align:center;font-size:20px">→</i><div class="col box"><p class="note">12/6</p><h3>코드 점검</h3><p>점검표 72항목으로 코드를 점검하고, 걸린 것을 이슈로 만들었습니다.</p><div class="card g" style="margin-top:auto"><strong>이슈 5개</strong><span>담당자 4명이 고쳐 시연 전 모두 머지</span></div></div>
-<i style="font-style:normal;color:var(--sub);align-self:center;text-align:center;font-size:20px">→</i><div class="col box"><p class="note">12/7</p><h3>기술 평가</h3><p>기준 커밋을 정해 기술 평가 보고서를 만들고 팀 채널에 공유했습니다.</p><div class="card" style="margin-top:auto"><strong>86 / 100</strong><span>위험 3가지 → 다음 과제: 중복 요청 · E2E</span></div></div>
+<div class="col box"><p class="note">12/3</p><h3>QA</h3><p>QA 체크리스트를 아티팩트로 만들어, 확인하면서 결과를 바로 저장하게 했습니다.</p><figure class="shot" style="height:78px;margin-top:6px"><img src="img/dog-qa.jpg" alt="QA 체크리스트 아티팩트에서 항목별 결과를 기록하는 화면"></figure><div class="card" style="margin-top:auto"><strong>74칸</strong><span>팀원 2명이 기록 → '다름' 수정 2건</span></div></div>
+<i style="font-style:normal;color:var(--sub);align-self:center;text-align:center;font-size:20px">→</i><div class="col box"><p class="note">12/6</p><h3>코드 점검</h3><p>점검표 72항목으로 코드를 점검하고, 걸린 것을 이슈로 만들었습니다.</p><figure class="shot" style="height:78px;margin-top:6px"><img src="img/dog-check.jpg" alt="코드 점검으로 만든 리팩터 이슈 5개 목록"></figure><div class="card g" style="margin-top:auto"><strong>이슈 5개</strong><span>담당자 4명이 고쳐 시연 전 모두 머지</span></div></div>
+<i style="font-style:normal;color:var(--sub);align-self:center;text-align:center;font-size:20px">→</i><div class="col box"><p class="note">12/7</p><h3>기술 평가</h3><p>기준 커밋을 정해 기술 평가 보고서를 만들고 팀 채널에 공유했습니다.</p><figure class="shot" style="height:78px;margin-top:6px"><img src="img/dog-eval.jpg" alt="기술 평가 보고서 종합 점수 86점 화면"></figure><div class="card" style="margin-top:auto"><strong>86 / 100</strong><span>위험 3가지 → 다음 과제: 중복 요청 · E2E</span></div></div>
 </div>
-<div class="box"><h2>1차 프로젝트에서 이어진 방식</h2><p>바이브로그 때 만든 논의판(선택지를 먼저 띄우고 회의에서 고름), 상의 안건(팀이 정할 것만 추려 당일 결정), QA 스킬과 매뉴얼(4명이 같은 순서로 QA)을 2차에서 다듬어 다시 썼습니다.</p></div>
+<div class="box" style="display:grid;grid-template-columns:1fr 270px;gap:16px;align-items:center"><div><h2>1차 프로젝트에서 이어진 방식</h2><p>바이브로그 때 만든 논의판(선택지를 먼저 띄우고 회의에서 고름), 상의 안건(팀이 정할 것만 추려 당일 결정), QA 스킬과 매뉴얼(4명이 같은 순서로 QA)을 2차에서 다듬어 다시 썼습니다.</p></div><div><figure class="shot" style="height:58px"><img src="img/vibe-qa-skill.jpg" alt="바이브로그 QA 가이드와 QA 따라하기 스킬을 추가한 PR 354 머지 화면"></figure><p class="cap">바이브로그 PR #354 · QA 따라하기 스킬</p></div></div>
 </div>
 <footer><span>돌아올개 · 팀 다다익선</span><span>7</span></footer>
 </section></div>
