@@ -35,11 +35,11 @@
   .pf-slides iframe { display: block; width: 100%; height: min(80vh, 760px); border: 0; }
   footer { text-align: center; font-size: .85rem; color: var(--muted); padding: 2rem 0 3rem; }
 
-  /* ===== 시작 화면: 흰 둥근 패널 안에 [소개+폴더 | 장표 띠 | 목차] ===== */
+  /* ===== 시작 화면: 흰 둥근 패널 안에 [소개+폴더 | 목차] ===== */
   .intro { padding: 16px; height: 100vh; height: 100svh; min-height: 600px; }
   .panel {
     position: relative; height: 100%; border-radius: 24px; background: var(--card); box-shadow: var(--shadow);
-    display: grid; grid-template-columns: 1fr minmax(280px, 26vw) 1fr; overflow: hidden;
+    display: grid; grid-template-columns: 1fr auto; overflow: hidden;
   }
   .col-left, .col-right { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 32px; }
   .col-left { z-index: 3; }
@@ -53,13 +53,6 @@
   .meta-row span { display: block; color: var(--muted); font-size: .75rem; }
   .meta-row a { text-decoration: none; font-weight: 600; }
 
-  /* 가운데: 장표 썸네일이 위로 천천히 흐르는 띠 */
-  .strip { position: relative; overflow: hidden; z-index: 1; transition: opacity .5s; }
-  .strip-track { display: flex; flex-direction: column; gap: 14px; animation: strip-up 60s linear infinite; }
-  .strip:hover .strip-track { animation-play-state: paused; }
-  .strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(17,17,17,.06); }
-  @keyframes strip-up { to { transform: translateY(calc(-50% - 7px)); } }
-  .panel.open .strip { opacity: .12; }
 
   /* 오른쪽: 목차 */
   .nav-top { display: flex; justify-content: flex-end; gap: 18px; font-size: .85rem; font-weight: 600; }
@@ -106,13 +99,12 @@
     transform: rotate(var(--rot)) translateY(-22px) scale(1.05); transition-delay: 0s; transition-duration: .25s;
     z-index: 25; outline: none; box-shadow: 0 4px 8px rgba(17,17,17,.08), 0 22px 44px rgba(17,17,17,.22);
   }
-  @media (prefers-reduced-motion: reduce) { .slide-card, .folder-front { transition: none; } .strip-track { animation: none; } .strip { overflow-y: auto; } }
+  @media (prefers-reduced-motion: reduce) { .slide-card, .folder-front { transition: none; } }
 
-  /* 좁은 화면: 한 줄로 쌓고 띠는 숨김 */
+  /* 좁은 화면: 한 줄로 쌓음 */
   @media (max-width: 900px) {
     .intro { height: auto; min-height: 0; }
     .panel { display: block; height: auto; }
-    .strip { display: none; }
     .col-left, .col-right { text-align: left; gap: 1.6rem; }
     .col-left { min-height: 92svh; }
     .nav-top { position: absolute; top: 28px; right: 28px; }
@@ -151,13 +143,6 @@
       <div class="meta-row">
         <div><span>Contact</span><a href="mailto:dyryoo316@gmail.com">dyryoo316@gmail.com</a></div>
         <div><span>Bootcamp</span>2026.08 – 2027.02</div>
-      </div>
-    </div>
-
-    <div class="strip" aria-hidden="true">
-      <div class="strip-track">
-        <img src="thumbs/01.jpg" alt=""><img src="thumbs/02.jpg" alt=""><img src="thumbs/03.jpg" alt=""><img src="thumbs/04.jpg" alt=""><img src="thumbs/05.jpg" alt=""><img src="thumbs/06.jpg" alt=""><img src="thumbs/07.jpg" alt=""><img src="thumbs/08.jpg" alt=""><img src="thumbs/09.jpg" alt="">
-        <img src="thumbs/01.jpg" alt=""><img src="thumbs/02.jpg" alt=""><img src="thumbs/03.jpg" alt=""><img src="thumbs/04.jpg" alt=""><img src="thumbs/05.jpg" alt=""><img src="thumbs/06.jpg" alt=""><img src="thumbs/07.jpg" alt=""><img src="thumbs/08.jpg" alt=""><img src="thumbs/09.jpg" alt="">
       </div>
     </div>
 
