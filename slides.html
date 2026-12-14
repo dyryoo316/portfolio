@@ -74,6 +74,23 @@ table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:left}
 th{font-weight:700;background:var(--soft)}
 td.pick,th.pick{color:var(--green);font-weight:700}
+.arch{display:grid;grid-template-columns:auto 18px auto 18px 1fr 18px auto;align-items:center;gap:0}
+.arch>i{font-style:normal;color:var(--sub);text-align:center}
+.node{background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;text-align:center;font-weight:700;font-size:14px;line-height:1.35}
+.node small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.node.wide{text-align:left}
+.pk{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.pk span{border:1px solid var(--line);border-radius:4px;padding:0 6px;font-size:12px;font-weight:500;background:var(--soft)}
+.pk span.me{background:var(--greenbg);border-color:var(--green);color:var(--green);font-weight:700}
+.ext{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.ext span{font-size:12px;color:var(--sub);border:1px dashed var(--line);border-radius:4px;padding:1px 8px;background:#fff}
+.bund{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bund div{border:1px solid var(--line);border-radius:6px;padding:5px 8px;background:#fff;font-size:13px}
+.bund div b{display:block;font-size:12px;color:var(--sub)}
+.bund div.me{border-color:var(--green);background:var(--greenbg)}
+.ct td{padding:3px 6px;font-size:12.5px;line-height:1.4}
+.ct td:first-child{white-space:nowrap;font-weight:700;font-family:"JetBrains Mono",Consolas,monospace;font-size:12.5px}
+.ct td.n{color:var(--blue);font-weight:700;white-space:nowrap}
 /* 자기소개 */
 .intro h1{font-size:30px;margin-top:22px}
 .big{font-size:44px;line-height:1.28;font-weight:800;letter-spacing:-.02em;margin:0}
@@ -130,23 +147,16 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <div class="pane"><div class="flow">
 <div>요구사항<br><code>FR-ENR-005</code></div><i>→</i><div>정책<br><code>PL-ENR-004</code></div><i>→</i><div>화면<br><code>U-12 · M-12</code></div><i>→</i><div>API<br><code>lesson.md</code></div><i>→</i><div>코드<br><code>dropped_at</code></div>
 </div><p class="note">팀원안 · MVP안을 비교해 엔티티를 확정하고, 요구사항 표 기준으로 문서를 통합했습니다.</p></div></figure>
-<figure><figcaption>개발 · 다른 영역은 lesson에 '계약'으로만 묻게 하기</figcaption>
-<div class="pane">
-<svg viewBox="0 0 560 150" style="height:130px" role="img" aria-label="퀴즈, 모의고사, 포트폴리오, 코스, 로그인 다섯 영역이 계약 인터페이스를 통해 lesson 영역에 수업 상태를 묻는 구조">
-<g class="s" style="font-size:13px">
-<rect class="b" x="6" y="4" width="120" height="24" rx="5"/><text x="66" y="21" text-anchor="middle">퀴즈</text>
-<rect class="b" x="6" y="34" width="120" height="24" rx="5"/><text x="66" y="51" text-anchor="middle">모의고사</text>
-<rect class="b" x="6" y="64" width="120" height="24" rx="5"/><text x="66" y="81" text-anchor="middle">포트폴리오</text>
-<rect class="b" x="6" y="94" width="120" height="24" rx="5"/><text x="66" y="111" text-anchor="middle">코스</text>
-<rect class="b" x="6" y="124" width="120" height="24" rx="5"/><text x="66" y="141" text-anchor="middle">로그인</text>
-</g>
-<path d="M126 16C170 16 170 70 206 74M126 46C170 46 170 72 206 75M126 76H206M126 106C170 106 170 80 206 77M126 136C170 136 170 82 206 78" fill="none" stroke="#5d636b" stroke-width="1.4"/>
-<rect class="bg" x="206" y="52" width="150" height="46" rx="6"/><text class="t" x="281" y="72" text-anchor="middle" style="font-size:13.5px">계약 인터페이스</text><text class="g" x="281" y="90" text-anchor="middle">+ Fake</text>
-<path d="M356 75H410" stroke="#2f7a4e" stroke-width="2" marker-end="url(#ag)"/>
-<rect class="b" x="414" y="46" width="140" height="58" rx="6"/><text class="t" x="484" y="72" text-anchor="middle">lesson</text><text class="s" x="484" y="92" text-anchor="middle">수강 · 진도 (내 담당)</text>
-<text class="s" x="484" y="130" text-anchor="middle">"이 수업이 열렸나, 끝났나"</text>
-</svg>
-<p class="res good">상대 영역이 없어도 Fake로 먼저 개발 · 다른 영역 Entity import 0건</p>
+<figure><figcaption>서비스 구조 · 서버 한 대에 앱과 DB</figcaption>
+<div class="pane" style="justify-content:center;gap:8px">
+<div class="arch">
+<div class="node">브라우저<small>학습자·비회원·운영자</small></div><i>→</i>
+<div class="node">Caddy<small>HTTPS 자동 갱신</small></div><i>→</i>
+<div class="node wide">Spring Boot 3.5 · Java 21<small>Thymeleaf 화면 · 10개 영역 패키지</small></div><i>→</i>
+<div class="node">MySQL 8.0<small>테이블 52개</small></div>
+</div>
+<div class="ext"><span>Gmail SMTP 인증 메일</span><span>Google · GitHub OAuth</span><span>서버 폴더 업로드</span></div>
+<p class="note" style="text-align:center">사용량 과금 AI API는 부르지 않고, 채점·리포트·랭킹은 규칙 기반으로 처리 (PL-CST-001)</p>
 </div></figure>
 </div>
 <div class="col rule" style="gap:10px">
@@ -161,52 +171,46 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <footer><span>바이브로그 · 팀 관계자 외 출입금지</span><span>2</span></footer>
 </section></div>
 
-<!-- 3. 바이브로그 #476 -->
+<!-- 3. 바이브로그 영역 계약 -->
 <div class="frame"><section class="slide">
 <header><div>류다연 / PM · BACKEND DEVELOPER</div><span>PORTFOLIO</span></header>
-<h1>활동 하나 추가에 44번 나가던 쿼리를 6번으로 줄였습니다</h1>
-<p class="meta">바이브로그 / 문제 해결 · 성능 개선 (이슈 #476 · PR #480)</p>
+<h1>4명이 10개 영역을 동시에 만들 수 있게, 영역 사이를 계약으로만 이었습니다</h1>
+<p class="meta">바이브로그 / 문제 해결 · 책임 분리 (영역 간 계약 15개)</p>
 <div class="body two">
 <div class="col" style="gap:10px">
-<figure><figcaption>개선 전 / 수강자마다 진도를 한 건씩 조회</figcaption>
-<div class="pane">
-<svg viewBox="0 0 560 130" style="height:120px" role="img" aria-label="수업 활동 추가 시 수강자 20명마다 진도를 한 건씩 조회하는 구조">
-<rect class="b" x="6" y="38" width="120" height="52" rx="6"/><text class="t" x="66" y="70" text-anchor="middle">활동 추가</text>
-<rect class="b" x="186" y="26" width="150" height="76" rx="6" stroke-dasharray="5 4"/><text class="t" x="261" y="60" text-anchor="middle">반복문</text><text class="s" x="261" y="81" text-anchor="middle">수강자 20명</text>
-<rect class="b" x="414" y="38" width="140" height="52" rx="6"/><text class="t" x="484" y="70" text-anchor="middle">MySQL</text>
-<path d="M126 64H182" stroke="#5d636b" stroke-width="1.6" marker-end="url(#as)"/>
-<path d="M336 52H410M336 64H410M336 76H410" stroke="#b8432f" stroke-width="2" marker-end="url(#ar)"/>
-<text class="r" x="373" y="20" text-anchor="middle">수강자마다 N번</text>
-</svg>
-<code>for (e : enrollments) findBy…LessonId(...)  // N번</code>
-<p class="res bad">조회 쿼리 44번</p>
+<figure style="flex:none"><figcaption>영역 하나 = 패키지 하나 · 4명이 묶음 A~D로 나눠 동시에 개발</figcaption>
+<div class="bund">
+<div><b>묶음 A</b>auth · community</div>
+<div><b>묶음 B</b>course · quiz</div>
+<div class="me"><b>묶음 C · 내 담당</b>lesson · admin</div>
+<div><b>묶음 D</b>exam · portfolio</div>
 </div></figure>
-<figure><figcaption>개선 후 / 수강 ID 묶음으로 한 번에</figcaption>
-<div class="pane">
-<svg viewBox="0 0 560 130" style="height:120px" role="img" aria-label="수강 ID 묶음을 IN 조건으로 한 번에 조회하는 구조">
-<rect class="b" x="6" y="38" width="120" height="52" rx="6"/><text class="t" x="66" y="70" text-anchor="middle">활동 추가</text>
-<rect class="bg" x="186" y="38" width="150" height="52" rx="6"/><text class="t" x="261" y="62" text-anchor="middle" style="font-size:13.5px">수강 ID 묶음</text><text class="g" x="261" y="80" text-anchor="middle">IN 조건 1번</text>
-<rect class="b" x="414" y="38" width="140" height="52" rx="6"/><text class="t" x="484" y="70" text-anchor="middle">MySQL</text>
-<path d="M126 64H182" stroke="#5d636b" stroke-width="1.6" marker-end="url(#as)"/>
-<path d="M336 64H410" stroke="#2f7a4e" stroke-width="2" marker-end="url(#ag)"/>
-<text class="g" x="373" y="20" text-anchor="middle">한 번에</text>
-<text class="s" x="261" y="118" text-anchor="middle">문항 · 보기도 함께 읽기</text>
-</svg>
-<code>findByLessonIdAndEnrollmentIdIn(...)  // 1번</code>
-<p class="res good">조회 쿼리 6번</p>
+<figure><figcaption>영역 간 계약 · 필요한 쪽이 묻고, 받는 쪽이 인터페이스를 구현</figcaption>
+<div class="pane" style="justify-content:flex-start">
+<table class="ct">
+<tr><td>quiz → lesson</td><td class="n">①</td><td>퀴즈 열림 확인 · 통과 기록 → 다음 개념 열림</td></tr>
+<tr><td>exam → lesson</td><td class="n">② ③</td><td>모의고사 열림 · 리포트 확인 → 다음 수업 열림</td></tr>
+<tr><td>lesson → 3개 영역</td><td class="n">④ ⑤ ⑧</td><td>모의고사 상태 · 퀴즈 최고 점수 · 포트폴리오 제출</td></tr>
+<tr><td>portfolio → lesson</td><td class="n">⑥ ⑦</td><td>포트폴리오 열림 · 제출·삭제 → 코스 완료</td></tr>
+<tr><td>course → lesson</td><td class="n">⑨ ⑪</td><td>공개 수업 있나 · 수강 상태·수업 목록</td></tr>
+<tr><td>auth → course·lesson</td><td class="n">⑫ ⑩</td><td>로그인 후 도착지 · 탈퇴 시 포트폴리오 삭제</td></tr>
+</table>
+<p class="res good" style="margin-top:6px;font-size:14px">lesson이 대부분의 계약에 걸린 중심 → 계약 파일은 담당자 승인 없이 못 바꾸게</p>
 </div></figure>
 </div>
-<div class="col rule" style="gap:8px">
-<div><h2>증상</h2><p>수업에 활동을 하나 추가하면 수강자 수만큼 진도 조회가 나갔습니다. 수강자가 늘수록 더 느려지는 구조였습니다.</p></div>
-<div><h2>원인</h2><p>반복문 안에서 수강자마다 JPA 조회 메서드를 한 번씩 부르는 N+1 문제였습니다. 오답 리포트도 문항·보기를 따로 읽어 같은 문제가 있었습니다.</p></div>
-<div><h2>수정</h2><p>수강 ID 묶음을 IN 조건으로 한 번에 읽고, 문항과 보기는 함께 읽도록 바꿨습니다.</p></div>
-<div><h2>재검증</h2>
-<div class="cards"><div class="card"><strong>44 → 6</strong><span>활동 추가 조회 쿼리 (수강자 20명)</span></div><div class="card g"><strong>10 → 0</strong><span>오답 리포트 추가 쿼리</span></div><div class="card g"><strong>10 → 0</strong><span>약한 개념 추가 쿼리</span></div></div></div>
-<div><h2>재발 방지</h2><p>쿼리 수가 늘면 실패하는 테스트를 넣어, 같은 구조가 다시 들어오면 PR에서 걸리게 했습니다.</p></div>
-<div><h2>이어진 것</h2><p>2차 프로젝트에서 느린 기능을 만났을 때도 코드보다 쿼리 수를 먼저 셌고, 같은 묶어 읽기로 약 7,500번을 6번으로 줄였습니다.</p></div>
+<div class="col rule" style="gap:4px">
+<div><h2>문제</h2><p>4명이 10개 영역을 동시에 만들어야 했습니다. 다른 영역 Entity를 직접 쓰면 상대 코드를 기다리고, 한쪽 변경이 다른 쪽을 깨뜨립니다.</p></div>
+<div><h2>정한 규칙</h2>
+<ul><li>다른 영역의 Entity·Repository는 import하지 않고, ID(Long)와 DTO로만 주고받기</li>
+<li>필요한 값은 받는 쪽이 만든 <b class="k">계약 인터페이스</b>나 읽기 전용 <code>Reader</code>로</li>
+<li>상대 기능이 아직 없으면 <b class="k">Fake</b> 구현으로 먼저 개발, 진짜 구현이 머지되면 바꿔 끼우기</li></ul></div>
+<div><h2>지키게 한 장치</h2><p>PR마다 <code>area-review</code> 체크가 돌아, 남의 영역 파일을 건드리면 그 영역 담당자가 승인해야 머지됩니다. 로그인 PR이 lesson 계약 파일을 바꿨을 때도 제 승인 전까지 막혔습니다.</p></div>
+<div><h2>결과</h2>
+<div class="cards"><div class="card g"><strong>0건</strong><span>다른 영역 Entity import</span></div><div class="card"><strong>15개</strong><span>영역 간 계약 인터페이스</span></div><div class="card"><strong>44 → 6</strong><span>#476 N+1 쿼리 (IN 묶음 · 쿼리 수 테스트)</span></div></div></div>
+<div><h2>배운 점</h2><p>재실행 체크가 초록이어도 승인 체크는 실패일 수 있었습니다. 이름이 비슷한 체크는 색보다 <b class="k">어느 workflow가 무슨 일을 하는지</b> 먼저 봅니다.</p></div>
 </div>
 </div>
-<footer><span>바이브로그 · 수치는 발표 자료 기준</span><span>3</span></footer>
+<footer><span>바이브로그 · 시스템 설계 문서(11/13) 기준</span><span>3</span></footer>
 </section></div>
 
 <!-- 4. 돌아올개 개요 -->
@@ -215,14 +219,20 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <h1>재방문 시기를 직원 기억 대신 '오늘의 연락 목록'으로 바꿨습니다</h1>
 <p class="meta">돌아올개 · 동물병원 재방문 관리 CRM / 2차 팀 프로젝트 · 4명 · 2026.11 – 12</p>
 <div class="body two">
-<div class="col" style="gap:12px">
+<div class="col" style="gap:6px">
 <div class="box r"><h2>문제</h2><p>차트에는 접종만, 미용 장부에는 미용만 있어 아이 한 마리의 일정이 한 곳에 없습니다. 다음 일정은 직원 기억에 맡기고, 연락해도 몇 마리가 돌아오는지 숫자가 없습니다.</p></div>
 <div class="box g"><h2>해결</h2><p>방문을 기록하면 다음 예정일을 계산하고, 예정일 + 14일이 지나도 오지 않은 아이를 매일 0시에 누락으로 판정해 데스크의 연락 목록에 올립니다.</p></div>
-<figure><figcaption>재방문 흐름</figcaption>
+<figure><figcaption>전체 구조 · 초록이 내 담당 패키지</figcaption>
 <div class="pane" style="justify-content:center;gap:10px">
-<div class="flow"><div>방문 기록</div><i>→</i><div>예정일 계산</div><i>→</i><div>0시 누락 판정</div></div>
-<div class="flow"><div>오늘 연락 목록</div><i>→</i><div>연락 결과 5가지</div><i>→</i><div>재방문 전환율</div></div>
-<p class="note" style="text-align:center">사용자: 데스크 실장 · 미용사 · 원장 / 진료 차트를 대체하지 않고 옆에 붙는 업무 도구</p>
+<div class="arch">
+<div class="node">사용자<small>데스크·미용사·원장</small></div><i>→</i>
+<div class="node">Next.js<small>화면</small></div><i>→</i>
+<div class="node wide">Spring Boot<small>업무 코드별 패키지</small>
+<div class="pk"><span class="me">customer</span><span class="me">search</span><span class="me">reservation</span><span class="me">report</span><span>visit</span><span>cycle</span><span>target</span><span>contact</span><span>dashboard</span><span>admin</span><span>auth</span></div></div><i>→</i>
+<div class="node">MySQL 8</div>
+</div>
+<div class="flow" style="font-size:12px"><div>방문 기록<br><code>visit</code></div><i>→</i><div>예정일<br><code>cycle</code></div><i>→</i><div>0시 누락<br><code>target</code></div><i>→</i><div>연락 결과<br><code>contact</code></div><i>→</i><div>예약<br><code>reservation</code></div><i>→</i><div>지표<br><code>dashboard</code></div></div>
+<p class="note" style="text-align:center">쓰기는 테이블 주인 패키지만, 조회는 저장된 결과만 (팀 결정 K17)</p>
 </div></figure>
 </div>
 <div class="col rule" style="gap:10px">
@@ -232,9 +242,6 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <li><b>백엔드</b> 보호자·아이 등록과 상세, 통합 검색(초성), 예약 전체, A4 리포트</li>
 <li><b>품질</b> 저장 두 번 막기 보강, 점검표 72항목으로 이슈 5개 발견</li>
 </ul></div>
-<div><h2>맡은 패키지</h2>
-<div class="chips"><span class="me">customer</span><span class="me">search</span><span class="me">reservation</span><span class="me">report</span><span>auth</span><span>visit</span><span>cycle</span><span>target</span><span>contact</span><span>dashboard</span><span>admin</span><span>common</span></div>
-<p class="note" style="margin-top:4px">초록이 내 담당 · 한 사람이 화면부터 DB까지 담당</p></div>
 <div><h2>기술</h2><p>Spring Boot · Spring Session JDBC · JPA · JdbcTemplate · MySQL 8 · Next.js · GitHub Actions</p></div>
 <div><h2>이 프로젝트에서 보여 드릴 것</h2>
 <ul><li>문제 해결 01 · 규칙 저장 4.8초 → 0.14초 (성능)</li><li>문제 해결 02 · 회고를 팀 규칙으로, 지적은 비교로 (설계)</li><li>문제 해결 03 · 토큰 없이도 참여하는 QA·점검·평가 (협업)</li></ul></div>
@@ -339,10 +346,10 @@ td.pick,th.pick{color:var(--green);font-weight:700}
 <p class="meta">돌아올개 / 문제 해결 03 · 개발 프로세스 개선</p>
 <div class="body" style="grid-template-rows:auto 1fr auto;gap:14px">
 <div class="box r"><h2>문제</h2><p>AI 토큰이 부족한 팀원은 개발 작업을 이어 가기 어려웠습니다. 그래서 토큰 없이도 할 수 있는 <b>확인 일</b>을 따로 떼어 나눴습니다.</p></div>
-<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+<div style="display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:0;align-items:stretch">
 <div class="col box"><p class="note">12/3</p><h3>QA</h3><p>QA 체크리스트를 아티팩트로 만들어, 확인하면서 결과를 바로 저장하게 했습니다.</p><div class="card" style="margin-top:auto"><strong>74칸</strong><span>팀원 2명이 기록 → '다름' 수정 2건</span></div></div>
-<div class="col box"><p class="note">12/6</p><h3>코드 점검</h3><p>점검표 72항목으로 코드를 점검하고, 걸린 것을 이슈로 만들었습니다.</p><div class="card g" style="margin-top:auto"><strong>이슈 5개</strong><span>담당자 4명이 고쳐 시연 전 모두 머지</span></div></div>
-<div class="col box"><p class="note">12/7</p><h3>기술 평가</h3><p>기준 커밋을 정해 기술 평가 보고서를 만들고 팀 채널에 공유했습니다.</p><div class="card" style="margin-top:auto"><strong>86 / 100</strong><span>위험 3가지 → 다음 과제: 중복 요청 · E2E</span></div></div>
+<i style="font-style:normal;color:var(--sub);align-self:center;text-align:center;font-size:20px">→</i><div class="col box"><p class="note">12/6</p><h3>코드 점검</h3><p>점검표 72항목으로 코드를 점검하고, 걸린 것을 이슈로 만들었습니다.</p><div class="card g" style="margin-top:auto"><strong>이슈 5개</strong><span>담당자 4명이 고쳐 시연 전 모두 머지</span></div></div>
+<i style="font-style:normal;color:var(--sub);align-self:center;text-align:center;font-size:20px">→</i><div class="col box"><p class="note">12/7</p><h3>기술 평가</h3><p>기준 커밋을 정해 기술 평가 보고서를 만들고 팀 채널에 공유했습니다.</p><div class="card" style="margin-top:auto"><strong>86 / 100</strong><span>위험 3가지 → 다음 과제: 중복 요청 · E2E</span></div></div>
 </div>
 <div class="box"><h2>1차 프로젝트에서 이어진 방식</h2><p>바이브로그 때 만든 논의판(선택지를 먼저 띄우고 회의에서 고름), 상의 안건(팀이 정할 것만 추려 당일 결정), QA 스킬과 매뉴얼(4명이 같은 순서로 QA)을 2차에서 다듬어 다시 썼습니다.</p></div>
 </div>
