@@ -8,7 +8,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   /* 블로그(dyryoo316.github.io/my-blog) custom.css에서 이 페이지에 쓰는 것만 가져옴 */
-  :root { --ink: #111; --bg: #f2f3f6; --card: #fff; --lime-strong: #d4ef6a; --font: "Pretendard", "Helvetica Neue", Arial, sans-serif; }
+  :root { --ink: #111; --muted: #6b6b6b; --bg: #f2f3f6; --card: #fff; --lime-strong: #d4ef6a; --font: "Pretendard", "Helvetica Neue", Arial, sans-serif;
+          --shadow: 0 1px 2px rgba(17,17,17,.04), 0 8px 24px rgba(17,17,17,.06); }
   * { box-sizing: border-box; }
   body {
     margin: 0; font-family: var(--font); color: var(--ink); line-height: 1.6;
@@ -32,13 +33,158 @@
   .section-head a { font-weight: 600; text-decoration: none; }
   .pf-slides { border-radius: 18px; overflow: hidden; background: #e9e9e6; }
   .pf-slides iframe { display: block; width: 100%; height: min(80vh, 760px); border: 0; }
-  footer { text-align: center; font-size: .85rem; color: #6b6b6b; padding: 2rem 0 3rem; }
+  footer { text-align: center; font-size: .85rem; color: var(--muted); padding: 2rem 0 3rem; }
+
+  /* ===== 시작 화면: 흰 둥근 패널 안에 [소개+폴더 | 장표 띠 | 목차] ===== */
+  .intro { padding: 16px; height: 100vh; height: 100svh; min-height: 600px; }
+  .panel {
+    position: relative; height: 100%; border-radius: 24px; background: var(--card); box-shadow: var(--shadow);
+    display: grid; grid-template-columns: 1fr minmax(280px, 26vw) 1fr; overflow: hidden;
+  }
+  .col-left, .col-right { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 28px 32px; }
+  .col-left { z-index: 3; }
+  .col-right { text-align: right; z-index: 2; }
+  .small { font-size: .85rem; font-weight: 600; }
+  .muted { color: var(--muted); font-weight: 500; }
+  .intro h1 { margin: .4rem 0 .9rem; font-size: clamp(2.8rem, min(5.6vw, 11vh), 6rem); font-weight: 800; letter-spacing: -.055em; line-height: .95; }
+  .intro h1 .hl { background: linear-gradient(transparent 58%, var(--lime-strong) 58%, var(--lime-strong) 92%, transparent 92%); }
+  .lead { margin: 0; max-width: 340px; font-size: .95rem; color: #333; word-break: keep-all; }
+  .meta-row { display: flex; gap: 40px; font-size: .85rem; }
+  .meta-row span { display: block; color: var(--muted); font-size: .75rem; }
+  .meta-row a { text-decoration: none; font-weight: 600; }
+
+  /* 가운데: 장표 썸네일이 위로 천천히 흐르는 띠 */
+  .strip { position: relative; overflow: hidden; z-index: 1; transition: opacity .5s; }
+  .strip-track { display: flex; flex-direction: column; gap: 14px; animation: strip-up 60s linear infinite; }
+  .strip:hover .strip-track { animation-play-state: paused; }
+  .strip img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px rgba(17,17,17,.06); }
+  @keyframes strip-up { to { transform: translateY(calc(-50% - 7px)); } }
+  .panel.open .strip { opacity: .12; }
+
+  /* 오른쪽: 목차 */
+  .nav-top { display: flex; justify-content: flex-end; gap: 18px; font-size: .85rem; font-weight: 600; }
+  .nav-top a { text-decoration: none; }
+  .index { list-style: none; margin: 0; padding: 0; font-size: .9rem; line-height: 1.9; }
+  .index-title { font-size: .75rem; color: var(--muted); margin-bottom: .3rem; }
+  .index a { text-decoration: none; }
+  .index a:hover, .index a:focus-visible { background: linear-gradient(transparent 55%, var(--lime-strong) 55%); outline: none; }
+  .index b { font-weight: 500; color: var(--muted); margin-left: .5rem; font-variant-numeric: tabular-nums; }
+
+  /* 폴더: 누르면 장표 9장이 부채꼴로 펼쳐짐 */
+  .folder { position: relative; width: 220px; height: 150px; margin: 2.6rem 0 1rem; transform: scale(var(--s, 1)); transform-origin: 0 100%; }
+  .folder-btn { position: absolute; inset: 0; z-index: 40; border: 0; padding: 0; background: none; cursor: pointer; border-radius: 16px; }
+  .folder-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .folder-back { position: absolute; inset: 0; background: var(--ink); border-radius: 6px 16px 16px 16px; }
+  .folder-back::before { content: ""; position: absolute; left: 0; top: -20px; width: 88px; height: 28px; background: var(--ink); border-radius: 12px 12px 0 0; }
+  .folder-front {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 118px; z-index: 30; pointer-events: none;
+    background: var(--lime-strong); border-radius: 16px; box-shadow: 0 -6px 18px rgba(17,17,17,.12);
+    padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end;
+    transform-origin: 50% 100%; transition: transform .35s;
+  }
+  .folder-front strong { font-size: 1.2rem; letter-spacing: -.03em; line-height: 1.15; }
+  .folder-front span { font-size: .68rem; font-weight: 600; letter-spacing: .08em; opacity: .7; }
+  .folder-btn:hover ~ .folder-front { transform: perspective(600px) rotateX(-14deg); }
+  .panel.open .folder-front { transform: perspective(600px) rotateX(-22deg); }
+  .folder-cap { position: absolute; left: 0; top: calc(100% + 10px); white-space: nowrap; font-size: .82rem; color: var(--muted); }
+  .folder-cap b { color: var(--ink); }
+  .slide-card {
+    --rot: calc(-8deg + var(--i) * 8deg);
+    position: absolute; left: 70px; top: -28px; width: 250px; aspect-ratio: 16 / 9;
+    border-radius: 10px; overflow: hidden; background: #fff; border: 4px solid #fff;
+    box-shadow: 0 2px 4px rgba(17,17,17,.06), 0 14px 30px rgba(17,17,17,.14);
+    transform-origin: 50% 400%; z-index: calc(20 - var(--i));
+    /* 닫힘: 폴더 안에 살짝 비스듬히 꽂혀 있음 */
+    transform: rotate(calc(-7deg + var(--i) * 1.4deg)) translate(calc(var(--i) * -6px), -107px) scale(.78);
+    transition: transform .8s cubic-bezier(.2,.8,.2,1) calc((8 - var(--i)) * 40ms), box-shadow .2s;
+    pointer-events: none;
+  }
+  .slide-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .slide-card em { position: absolute; left: 7px; top: 7px; padding: 0 7px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .68rem; font-style: normal; font-weight: 700; }
+  .panel.open .slide-card { transform: rotate(var(--rot)) translate(0, 0) scale(1); transition-delay: calc(var(--i) * 70ms); pointer-events: auto; }
+  .panel.open .slide-card:hover, .panel.open .slide-card:focus-visible {
+    transform: rotate(var(--rot)) translateY(-22px) scale(1.05); transition-delay: 0s; transition-duration: .25s;
+    z-index: 25; outline: none; box-shadow: 0 4px 8px rgba(17,17,17,.08), 0 22px 44px rgba(17,17,17,.22);
+  }
+  @media (prefers-reduced-motion: reduce) { .slide-card, .folder-front { transition: none; } .strip-track { animation: none; } .strip { overflow-y: auto; } }
+
+  /* 좁은 화면: 한 줄로 쌓고 띠는 숨김 */
+  @media (max-width: 900px) {
+    .intro { height: auto; min-height: 0; }
+    .panel { display: block; height: auto; }
+    .strip { display: none; }
+    .col-left, .col-right { text-align: left; gap: 1.6rem; }
+    .col-left { min-height: 92svh; }
+    .nav-top { position: absolute; top: 28px; right: 28px; }
+    .meta-row { gap: 24px; }
+  }
 </style>
 </head>
 <body>
+<section class="intro">
+  <div class="panel" id="panel">
+    <div class="col-left">
+      <div>
+        <div class="small">류다연 <span class="muted">· PM / Backend</span></div>
+        <h1>Developer<br><span class="hl">Portfolio.</span></h1>
+        <p class="lead">팀이 정한 것을 코드까지 잇고, 고친 것은 쿼리 수와 시간으로 확인하는 개발자입니다.</p>
+        <div class="folder">
+          <div class="folder-back"></div>
+          <button class="folder-btn" id="folder-btn" type="button" aria-expanded="false" aria-controls="fan">
+            <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">장표 9장 펼치기</span>
+          </button>
+          <div id="fan">
+            <a class="slide-card" href="#slides" data-i="0" style="--i:0" tabindex="-1" aria-label="1번 장표 열기: 자기소개"><img src="thumbs/01.jpg" alt=""><em>01</em></a>
+            <a class="slide-card" href="#slides" data-i="1" style="--i:1" tabindex="-1" aria-label="2번 장표 열기: 바이브로그 개요"><img src="thumbs/02.jpg" alt=""><em>02</em></a>
+            <a class="slide-card" href="#slides" data-i="2" style="--i:2" tabindex="-1" aria-label="3번 장표 열기: 바이브로그 영역 계약"><img src="thumbs/03.jpg" alt=""><em>03</em></a>
+            <a class="slide-card" href="#slides" data-i="3" style="--i:3" tabindex="-1" aria-label="4번 장표 열기: 돌아올개 개요"><img src="thumbs/04.jpg" alt=""><em>04</em></a>
+            <a class="slide-card" href="#slides" data-i="4" style="--i:4" tabindex="-1" aria-label="5번 장표 열기: 돌아올개 #616"><img src="thumbs/05.jpg" alt=""><em>05</em></a>
+            <a class="slide-card" href="#slides" data-i="5" style="--i:5" tabindex="-1" aria-label="6번 장표 열기: 돌아올개 설계"><img src="thumbs/06.jpg" alt=""><em>06</em></a>
+            <a class="slide-card" href="#slides" data-i="6" style="--i:6" tabindex="-1" aria-label="7번 장표 열기: 돌아올개 협업"><img src="thumbs/07.jpg" alt=""><em>07</em></a>
+            <a class="slide-card" href="#slides" data-i="7" style="--i:7" tabindex="-1" aria-label="8번 장표 열기: 졸업 논문"><img src="thumbs/08.jpg" alt=""><em>08</em></a>
+            <a class="slide-card" href="#slides" data-i="8" style="--i:8" tabindex="-1" aria-label="9번 장표 열기: 마무리"><img src="thumbs/09.jpg" alt=""><em>09</em></a>
+          </div>
+          <div class="folder-front"><span>PORTFOLIO</span><strong>장표 9장</strong></div>
+          <div class="folder-cap" id="folder-cap"><b>폴더를 눌러</b> 장표 펼치기</div>
+        </div>
+      </div>
+      <div class="meta-row">
+        <div><span>Contact</span><a href="mailto:dyryoo316@gmail.com">dyryoo316@gmail.com</a></div>
+        <div><span>Bootcamp</span>2026.08 – 2027.02</div>
+      </div>
+    </div>
+
+    <div class="strip" aria-hidden="true">
+      <div class="strip-track">
+        <img src="thumbs/01.jpg" alt=""><img src="thumbs/02.jpg" alt=""><img src="thumbs/03.jpg" alt=""><img src="thumbs/04.jpg" alt=""><img src="thumbs/05.jpg" alt=""><img src="thumbs/06.jpg" alt=""><img src="thumbs/07.jpg" alt=""><img src="thumbs/08.jpg" alt=""><img src="thumbs/09.jpg" alt="">
+        <img src="thumbs/01.jpg" alt=""><img src="thumbs/02.jpg" alt=""><img src="thumbs/03.jpg" alt=""><img src="thumbs/04.jpg" alt=""><img src="thumbs/05.jpg" alt=""><img src="thumbs/06.jpg" alt=""><img src="thumbs/07.jpg" alt=""><img src="thumbs/08.jpg" alt=""><img src="thumbs/09.jpg" alt="">
+      </div>
+    </div>
+
+    <div class="col-right">
+      <nav class="nav-top"><a href="#about">Info</a><a href="mailto:dyryoo316@gmail.com">Contact</a><a href="https://dyryoo316.github.io/my-blog/">Blog</a></nav>
+      <div>
+        <div class="index-title">Index</div>
+        <ol class="index">
+          <li><a href="#slides" data-i="0">자기소개<b>01</b></a></li>
+          <li><a href="#slides" data-i="1">바이브로그 개요<b>02</b></a></li>
+          <li><a href="#slides" data-i="2">바이브로그 영역 계약<b>03</b></a></li>
+          <li><a href="#slides" data-i="3">돌아올개 개요<b>04</b></a></li>
+          <li><a href="#slides" data-i="4">돌아올개 #616<b>05</b></a></li>
+          <li><a href="#slides" data-i="5">돌아올개 설계<b>06</b></a></li>
+          <li><a href="#slides" data-i="6">돌아올개 협업<b>07</b></a></li>
+          <li><a href="#slides" data-i="7">졸업 논문<b>08</b></a></li>
+          <li><a href="#slides" data-i="8">마무리<b>09</b></a></li>
+        </ol>
+      </div>
+      <div class="small muted">© 2026</div>
+    </div>
+  </div>
+</section>
+
 <main>
 
-  <section class="pf-hero">
+  <section class="pf-hero" id="about">
     <span class="pcard-label">Portfolio</span>
     <h1>다연</h1>
     <p>부트캠프(2026.08.26 – 2027.02.16)에서 배운 개념과 문제 해결 과정을 매일 기록하고 있습니다.</p>
@@ -53,10 +199,45 @@
 
   <div class="section-head" id="slides"><h2>포트폴리오 장표</h2><a href="slides.html" target="_blank" rel="noopener">새 창에서 크게 보기 →</a></div>
   <div class="pf-slides">
-    <iframe src="slides.html" title="류다연 포트폴리오 장표 9장" loading="lazy"></iframe>
+    <iframe src="slides.html" title="류다연 포트폴리오 장표 9장"></iframe>
   </div>
 
 </main>
 <footer>© 류다연 · <a href="https://dyryoo316.github.io/my-blog/">학습 블로그 DYRYOO</a></footer>
+<script>
+(function () {
+  var panel = document.getElementById("panel"), btn = document.getElementById("folder-btn"),
+      cap = document.getElementById("folder-cap"), folder = panel.querySelector(".folder"),
+      cards = panel.querySelectorAll(".slide-card");
+
+  // 낮은 화면에선 펼친 부채꼴이 패널 밖으로 나가지 않게 폴더 배율을 줄임
+  function fit() { folder.style.setProperty("--s", Math.max(.6, Math.min(1, innerHeight / 900, innerWidth / 1400))); }
+  addEventListener("resize", fit); fit();
+
+  function setOpen(open) {
+    panel.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+    cap.innerHTML = open ? "<b>카드를 누르면</b> 그 장표로 이동" : "<b>폴더를 눌러</b> 장표 펼치기";
+    cards.forEach(function (c) { c.tabIndex = open ? 0 : -1; });
+  }
+  btn.addEventListener("click", function () { setOpen(!panel.classList.contains("open")); });
+  addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+
+  // 카드·목차 클릭: 장표 영역으로 내려가서 그 장표 위치로 스크롤
+  var frame = document.querySelector(".pf-slides iframe");
+  function show(i) {
+    var f = frame.contentDocument && frame.contentDocument.querySelectorAll(".frame")[i];
+    if (!f) return frame.addEventListener("load", function () { show(i); }, { once: true });
+    frame.contentWindow.scrollTo({ top: f.offsetTop - 16, behavior: "smooth" });
+  }
+  document.querySelectorAll("a[data-i]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("slides").scrollIntoView({ behavior: "smooth" });
+      show(+a.dataset.i);
+    });
+  });
+})();
+</script>
 </body>
 </html>
